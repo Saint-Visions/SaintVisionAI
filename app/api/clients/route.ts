@@ -1,13 +1,31 @@
 import { NextResponse } from 'next/server'
 import pool from '@/lib/db'
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const result = await pool.query(`
-      SELECT * FROM clients 
-      ORDER BY created_at DESC 
-      LIMIT 100
-    `)
+    const { searchParams } = new URL(request.url)
+    const search = searchParams.get('search')
+    const status = searchParams.get('status')
+
+    let query = `SELECT * FROM clients WHERE 1=1`
+    const params: any[] = []
+    let paramIndex = 1
+
+    if (search) {
+      query += ` AND (first_name ILIKE $${paramIndex} OR last_name ILIKE $${paramIndex} OR email ILIKE $${paramIndex} OR company_name ILIKE $${paramIndex})`
+      params.push(`%${search}%`)
+      paramIndex++
+    }
+
+    if (status) {
+      query += ` AND status = $${paramIndex}`
+      params.push(status)
+      paramIndex++
+    }
+
+    query += ` ORDER BY created_at DESC LIMIT 100`
+
+    const result = await pool.query(query, params)
     return NextResponse.json(result.rows)
   } catch (error) {
     console.error('Error fetching clients:', error)
