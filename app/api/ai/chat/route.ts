@@ -24,7 +24,7 @@ You are professional, knowledgeable, and focused on helping clients find the bes
 Contact: 949-997-2097 | Email: support@saintvisiongroup.com`
 
     const response = await anthropic.messages.create({
-      model: 'claude-sonnet-4',
+      model: 'claude-3-5-sonnet-20240620',
       max_tokens: 1024,
       system: systemPrompt,
       messages: [

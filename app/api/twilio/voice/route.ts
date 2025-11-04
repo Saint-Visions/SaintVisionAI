@@ -21,14 +21,31 @@ export async function POST(request: Request) {
       JSON.stringify({ from, to, callSid, timestamp: new Date().toISOString() })
     ])
 
-    // TwiML response - This should be configured with your ElevenLabs agent webhook URL
-    // For now, we provide a greeting and can forward to the agent
-    const twiml = `<?xml version="1.0" encoding="UTF-8"?>
+    // Connect to ElevenLabs Conversational AI Agent
+    const elevenLabsAgentId = process.env.ELEVENLABS_AGENT_ID
+    
+    let twiml: string
+    
+    if (elevenLabsAgentId) {
+      // Production: Connect to ElevenLabs AI Agent via WebSocket
+      twiml = `<?xml version="1.0" encoding="UTF-8"?>
 <Response>
-    <Say voice="Polly.Matthew">Thank you for calling Saint Vision Group. Our AI agent will assist you momentarily.</Say>
-    <Pause length="1"/>
-    <Say voice="Polly.Matthew">This is a demonstration. In production, this call would connect to the ElevenLabs conversational AI agent configured for this number.</Say>
+    <Connect>
+        <Stream url="wss://api.elevenlabs.io/v1/convai/conversation?agent_id=${elevenLabsAgentId}">
+            <Parameter name="api_key" value="${process.env.ELEVENLABS_API_KEY}"/>
+            <Parameter name="agent_id" value="${elevenLabsAgentId}"/>
+        </Stream>
+    </Connect>
 </Response>`
+    } else {
+      // Fallback: Professional greeting if ElevenLabs agent not configured
+      twiml = `<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+    <Say voice="Polly.Matthew">Thank you for calling Saint Vision Group, your premier AI-powered brokerage platform. We specialize in commercial lending, real estate financing, investments, merchant services, payroll, and technology solutions.</Say>
+    <Pause length="1"/>
+    <Say voice="Polly.Matthew">Please add your ElevenLabs Agent ID to enable our AI assistant. For now, please visit saintvisiongroup dot com or call back later.</Say>
+</Response>`
+    }
 
     return new NextResponse(twiml, {
       headers: {
