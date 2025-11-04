@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { ArrowRight, Building2, TrendingUp, Landmark, Shield, Cpu, CreditCard } from 'lucide-react'
+import { ArrowRight, Building2, TrendingUp, Landmark, Shield, Cpu, CreditCard, Target, Users, FileText, MessageSquare } from 'lucide-react'
+import Footer from '@/components/Footer'
 
 export default function HomePage() {
   return (
@@ -140,18 +141,70 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-charcoal-dark border-t border-gold/20 py-12 px-4">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-2xl font-bold text-gradient-gold mb-4">SAINT VISION GROUP</h2>
-          <p className="text-gray-400 mb-6">
-            Premier Commercial Lending & Investment Solutions
-          </p>
-          <p className="text-gray-500 text-sm">
-            © 2025 Saint Vision Group LLC. All rights reserved.
-          </p>
+      {/* PartnerTech.ai Platform Access */}
+      <section className="py-20 px-4 bg-charcoal">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              <span className="text-gradient-gold">PartnerTech.ai</span> Agent Platform
+            </h2>
+            <p className="text-gray-400 text-lg">
+              Internal AI brokerage platform for agents - Deep intent scoring, automated outreach, and deal management
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <Link 
+              href="/leads"
+              className="bg-charcoal-light border border-neon-blue/30 rounded-xl p-6 hover:border-neon-blue transition group"
+            >
+              <Target className="h-10 w-10 text-neon-blue mb-4 group-hover:scale-110 transition" />
+              <h3 className="text-white font-bold mb-2">Leads</h3>
+              <p className="text-gray-400 text-sm">AI-powered intent scoring with 18+ signals for commercial lending prospects</p>
+            </Link>
+
+            <Link 
+              href="/clients"
+              className="bg-charcoal-light border border-gold/30 rounded-xl p-6 hover:border-gold transition group"
+            >
+              <Users className="h-10 w-10 text-gold mb-4 group-hover:scale-110 transition" />
+              <h3 className="text-white font-bold mb-2">Clients</h3>
+              <p className="text-gray-400 text-sm">Manage active clients, track applications, and monitor relationships</p>
+            </Link>
+
+            <Link 
+              href="/deals"
+              className="bg-charcoal-light border border-neon-green/30 rounded-xl p-6 hover:border-neon-green transition group"
+            >
+              <TrendingUp className="h-10 w-10 text-neon-green mb-4 group-hover:scale-110 transition" />
+              <h3 className="text-white font-bold mb-2">Deals</h3>
+              <p className="text-gray-400 text-sm">Visual pipeline tracking from qualification to close with automated workflows</p>
+            </Link>
+
+            <Link 
+              href="/communications"
+              className="bg-charcoal-light border border-gold/30 rounded-xl p-6 hover:border-gold transition group"
+            >
+              <MessageSquare className="h-10 w-10 text-gold mb-4 group-hover:scale-110 transition" />
+              <h3 className="text-white font-bold mb-2">Communications</h3>
+              <p className="text-gray-400 text-sm">Complete interaction history across calls, emails, SMS, and AI agents</p>
+            </Link>
+          </div>
+
+          <div className="text-center">
+            <Link 
+              href="/dashboard"
+              className="bg-gradient-to-r from-gold to-gold-dark hover:from-gold-dark hover:to-gold text-charcoal px-10 py-4 rounded-lg font-bold text-lg transition glow-gold inline-flex items-center justify-center"
+            >
+              Access Agent Dashboard
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+            <p className="text-gray-500 text-sm mt-4">Internal use only - Not for public distribution</p>
+          </div>
         </div>
-      </footer>
+      </section>
+
+      <Footer />
     </div>
   )
 }
