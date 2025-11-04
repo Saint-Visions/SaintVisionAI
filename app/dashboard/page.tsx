@@ -1,11 +1,11 @@
 'use client'
 
-import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { 
   Users, TrendingUp, DollarSign, FileText, 
   ArrowUpRight, Building2, Target, Award 
 } from 'lucide-react'
+import Navbar from '@/components/Navbar'
 import { formatCurrency } from '@/lib/utils'
 
 interface Stats {
@@ -17,86 +17,61 @@ interface Stats {
   dealsByStage: Array<{ stage: string; count: string; value: string }>
 }
 
+// PLACEHOLDER DATA - Replace with real API when ready
+const PLACEHOLDER_STATS: Stats = {
+  totalClients: 47,
+  newLeads: 18,
+  activeDeals: 23,
+  pipelineValue: 8750000,
+  pendingApplications: 12,
+  dealsByStage: [
+    { stage: 'qualification', count: '8', value: '2100000' },
+    { stage: 'proposal', count: '6', value: '1850000' },
+    { stage: 'negotiation', count: '5', value: '2400000' },
+    { stage: 'closing', count: '3', value: '1650000' },
+    { stage: 'won', count: '1', value: '750000' }
+  ]
+}
+
 export default function DashboardPage() {
-  const [stats, setStats] = useState<Stats | null>(null)
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    fetch('/api/stats')
-      .then(res => res.json())
-      .then(data => {
-        setStats(data)
-        setLoading(false)
-      })
-      .catch(error => {
-        console.error('Error:', error)
-        setLoading(false)
-      })
-  }, [])
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-charcoal flex items-center justify-center">
-        <div className="text-gold text-xl">Loading dashboard...</div>
-      </div>
-    )
-  }
+  const stats = PLACEHOLDER_STATS
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-charcoal via-charcoal-light to-charcoal">
-      {/* Header */}
-      <header className="bg-charcoal/80 backdrop-blur-lg border-b border-gold/20 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex justify-between items-center">
-            <div>
-              <h1 className="text-2xl font-bold text-gradient-gold">Saint Vision Group</h1>
-              <p className="text-gray-400 text-sm">CRM Dashboard</p>
-            </div>
-            <div className="flex space-x-4">
-              <Link 
-                href="/"
-                className="text-gray-300 hover:text-gold transition px-4 py-2"
-              >
-                Home
-              </Link>
-              <Link 
-                href="/leads"
-                className="bg-neon-blue/20 text-neon-blue hover:bg-neon-blue/30 px-4 py-2 rounded-lg transition"
-              >
-                PartnerTech.ai
-              </Link>
-            </div>
-          </div>
-        </div>
-      </header>
+      <Navbar />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Welcome Header */}
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold text-white mb-2">Agent Dashboard</h1>
+          <p className="text-gray-400">Welcome back! Here's what's happening with your pipeline.</p>
+        </div>
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <StatCard
             title="Total Clients"
-            value={stats?.totalClients || 0}
+            value={stats.totalClients}
             icon={<Users className="h-8 w-8" />}
             change="+12%"
             color="gold"
           />
           <StatCard
-            title="New Leads"
-            value={stats?.newLeads || 0}
+            title="New Leads Today"
+            value={stats.newLeads}
             icon={<Target className="h-8 w-8" />}
             change="+24%"
             color="neon-blue"
           />
           <StatCard
             title="Active Deals"
-            value={stats?.activeDeals || 0}
+            value={stats.activeDeals}
             icon={<TrendingUp className="h-8 w-8" />}
             change="+8%"
             color="neon-green"
           />
           <StatCard
             title="Pipeline Value"
-            value={formatCurrency(stats?.pipelineValue || 0)}
+            value={formatCurrency(stats.pipelineValue)}
             icon={<DollarSign className="h-8 w-8" />}
             change="+18%"
             color="gold"
@@ -109,7 +84,7 @@ export default function DashboardPage() {
           <h2 className="text-2xl font-bold text-white mb-6">Deal Pipeline</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
             {pipelineStages.map((stage, index) => {
-              const stageData = stats?.dealsByStage.find(s => s.stage === stage.key)
+              const stageData = stats.dealsByStage.find(s => s.stage === stage.key)
               const count = stageData ? parseInt(stageData.count) : 0
               const value = stageData ? parseFloat(stageData.value) : 0
               
@@ -128,7 +103,7 @@ export default function DashboardPage() {
                   <div className="w-full bg-charcoal rounded-full h-2">
                     <div 
                       className="bg-gold h-2 rounded-full"
-                      style={{ width: `${(count / (stats?.activeDeals || 1)) * 100}%` }}
+                      style={{ width: `${(count / stats.activeDeals) * 100}%` }}
                     />
                   </div>
                 </div>
