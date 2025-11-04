@@ -1,8 +1,10 @@
 import { NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
 
+// Using Replit AI Integrations - no personal API key needed!
 const anthropic = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY || '',
+  apiKey: process.env.AI_INTEGRATIONS_ANTHROPIC_API_KEY || '',
+  baseURL: process.env.AI_INTEGRATIONS_ANTHROPIC_BASE_URL || '',
 })
 
 export async function POST(request: Request) {
@@ -24,7 +26,7 @@ You are professional, knowledgeable, and focused on helping clients find the bes
 Contact: 949-997-2097 | Email: support@saintvisiongroup.com`
 
     const response = await anthropic.messages.create({
-      model: 'claude-3-5-sonnet-20240620',
+      model: 'claude-sonnet-4-5',
       max_tokens: 1024,
       system: systemPrompt,
       messages: [
